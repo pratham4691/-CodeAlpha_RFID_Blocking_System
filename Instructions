@@ -1,0 +1,91 @@
+
+# RFID Blocking System
+
+## 1. Physical Project: DIY RFID-Blocking Wallet
+
+### Materials:
+- Aluminum foil or Conductive fabric
+- Fabric for wallet (canvas, leather, etc.)
+- Scissors, glue, needle & thread
+
+### Steps:
+1. Cut fabric into wallet shapes (outer and inner layers).
+2. Cut aluminum foil or conductive fabric slightly smaller than wallet size.
+3. Layer: Outer fabric → Conductive layer → Inner fabric.
+4. Sew/glue layers together, ensuring conductive layer covers the card/passport slot completely.
+5. Test with RFID/NFC-enabled card and reader – it should block signals.
+
+---
+
+## 2. Conceptual Python Simulation
+
+This Python code **simulates** an RFID blocking system by checking if a card is inside a "Faraday cage" (i.e., wallet with a conductive layer).
+
+```python name=rfid_blocking_simulation.py
+class RFIDCard:
+    def __init__(self, id, data):
+        self.id = id
+        self.data = data
+
+class RFIDWallet:
+    def __init__(self, has_blocking_layer=True):
+        self.cards = []
+        self.has_blocking_layer = has_blocking_layer
+
+    def add_card(self, card):
+        self.cards.append(card)
+
+    def block_scan(self):
+        if self.has_blocking_layer:
+            print("RFID signals blocked. Cards are safe from unauthorized scanning.")
+            return True
+        else:
+            print("RFID signals NOT blocked! Cards are vulnerable to skimming.")
+            return False
+
+    def scan_cards(self):
+        if not self.has_blocking_layer:
+            print("Scanning cards in wallet:")
+            for card in self.cards:
+                print(f"Card ID: {card.id}, Data: {card.data}")
+        else:
+            print("Cannot scan cards. RFID blocking layer present.")
+
+# Example usage
+if __name__ == "__main__":
+    card1 = RFIDCard(id="123456", data="Credit Card Info")
+    card2 = RFIDCard(id="654321", data="Passport Info")
+
+    wallet = RFIDWallet(has_blocking_layer=True)
+    wallet.add_card(card1)
+    wallet.add_card(card2)
+
+    wallet.block_scan()
+    wallet.scan_cards()
+
+    # Try without blocking layer
+    vulnerable_wallet = RFIDWallet(has_blocking_layer=False)
+    vulnerable_wallet.add_card(card1)
+    vulnerable_wallet.block_scan()
+    vulnerable_wallet.scan_cards()
+```
+
+---
+
+## 3. Testing Your Physical RFID Blocking Wallet
+
+- Use a contactless card reader or phone with NFC.
+- Place your card inside the DIY wallet.
+- Try scanning: If the wallet is built correctly, the reader should not detect the card.
+
+---
+
+## 4. Additional Tips
+
+- For extra security, use double layers of metal fabric.
+- Commercial RFID-blocking sleeves use similar principles.
+
+---
+
+**Outcome:**  
+You’ve created both a physical and simulated RFID-blocking system to prevent contactless skimming and protect your sensitive information!
